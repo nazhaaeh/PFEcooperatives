@@ -1,0 +1,89 @@
+<div class="dashboard-container">
+
+  <h1>Tableau de bord</h1>
+  <p class="subtitle">Vue d'ensemble de la plateforme</p>
+
+  <div *ngIf="isLoading" class="loading">Chargement des statistiques...</div>
+
+  <div *ngIf="!isLoading && stats">
+
+    <!-- Cartes KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-icon">🏛️</span>
+        <span class="kpi-value">{{ stats.totalCooperatives }}</span>
+        <span class="kpi-label">Coopératives</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">✓</span>
+        <span class="kpi-value">{{ stats.validatedCooperatives }}</span>
+        <span class="kpi-label">Validées</span>
+      </div>
+      <div class="kpi-card warning">
+        <span class="kpi-icon">⏳</span>
+        <span class="kpi-value">{{ stats.pendingCooperatives }}</span>
+        <span class="kpi-label">En attente</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">📦</span>
+        <span class="kpi-value">{{ stats.totalProducts }}</span>
+        <span class="kpi-label">Produits</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">⭐</span>
+        <span class="kpi-value">{{ stats.totalReviews }}</span>
+        <span class="kpi-label">Avis</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">📬</span>
+        <span class="kpi-value">{{ stats.newContactRequests }}</span>
+        <span class="kpi-label">Demandes nouvelles</span>
+      </div>
+    </div>
+
+    <!-- Coopératives en attente -->
+    <mat-card class="section-card">
+      <h2>Coopératives en attente de validation</h2>
+
+      <div *ngIf="pendingCooperatives.length === 0" class="hint">
+        Aucune coopérative en attente. Tout est à jour ✅
+      </div>
+
+      <div *ngFor="let coop of pendingCooperatives" class="pending-item">
+        <div class="pending-info">
+          <strong>{{ coop.name }}</strong>
+          <span class="pending-city">📍 {{ coop.city }} — {{ coop.membersCount }} adhérentes</span>
+        </div>
+        <div class="pending-actions">
+          <button class="btn-outline" (click)="viewCooperative(coop.id)">Voir</button>
+          <button class="btn-validate" (click)="validate(coop)">✓ Valider</button>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Coopératives par région -->
+    <mat-card class="section-card">
+      <h2>Coopératives par région</h2>
+      <div *ngFor="let r of stats.cooperativesByRegion" class="bar-row">
+        <span class="bar-label">{{ r.regionName }}</span>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width]="barWidth(r.count, stats.cooperativesByRegion)"></div>
+        </div>
+        <span class="bar-value">{{ r.count }}</span>
+      </div>
+    </mat-card>
+
+    <!-- Produits par catégorie -->
+    <mat-card class="section-card">
+      <h2>Produits par catégorie</h2>
+      <div *ngFor="let c of stats.productsByCategory" class="bar-row">
+        <span class="bar-label">{{ c.categoryName }}</span>
+        <div class="bar-track">
+          <div class="bar-fill terracotta" [style.width]="barWidth(c.count, stats.productsByCategory)"></div>
+        </div>
+        <span class="bar-value">{{ c.count }}</span>
+      </div>
+    </mat-card>
+
+  </div>
+</div>

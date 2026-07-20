@@ -1,4 +1,17 @@
+@import 'leaflet/dist/leaflet.css';
 
+:root {
+  --nature-green: #6A9C78;        /* vert principal — boutons, titres */
+  --nature-green-light: #A8C9A0;  /* vert clair — survols, bordures */
+  --nature-pastel: #E8F0E5;       /* vert pastel — fonds de cartes */
+  --nature-white: #FAFCF8;        /* blanc cassé — fond de page */
+  --nature-dark: #3D5A45;         /* vert profond — texte important */
+  --nature-terracotta: #C97C5D;   /* accent chaud — artisanat */
+}
+
+body {
+  background-color: var(--nature-white);
+}
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 

@@ -15,6 +15,18 @@ namespace RHWalks.API.Mappings
             CreateMap<Walk, WalkDto>().ReverseMap();
             CreateMap<Difficulty, DifficultyDto>().ReverseMap();
             CreateMap<UpdateWalkRequestDto, Walk>().ReverseMap();
+            CreateMap<Cooperative, CooperativeDto>().ReverseMap();
+            CreateMap<AddCooperativeRequestDto, Cooperative>().ReverseMap();
+            CreateMap<UpdateCooperativeRequestDto, Cooperative>().ReverseMap();
+            CreateMap<Product, ProductDto>().ReverseMap();
+            CreateMap<AddProductRequestDto, Product>().ReverseMap();
+            CreateMap<UpdateProductRequestDto, Product>().ReverseMap();
+            CreateMap<ProductCategory, ProductCategoryDto>().ReverseMap();
+            CreateMap<AddProductCategoryRequestDto, ProductCategory>().ReverseMap();
+            CreateMap<Review, ReviewDto>().ReverseMap();
+            CreateMap<AddReviewRequestDto, Review>().ReverseMap();
+            CreateMap<ContactRequest, ContactRequestDto>().ReverseMap();
+            CreateMap<AddContactRequestDto, ContactRequest>().ReverseMap();
 
         }
     }

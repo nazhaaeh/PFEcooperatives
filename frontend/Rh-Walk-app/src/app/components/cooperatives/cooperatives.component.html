@@ -1,0 +1,58 @@
+<div class="cooperatives-container">
+ <div class="hero">
+  <h1>Découvrez les coopératives féminines du Maroc</h1>
+  <p class="subtitle">Artisanat authentique, en direct des productrices</p>
+
+  <div class="search-bar">
+    <div class="search-input-wrapper">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        [(ngModel)]="searchCity"
+        (keyup.enter)="onSearch()"
+        placeholder="Rechercher par ville..."
+        class="search-input"
+      />
+    </div>
+    <button class="btn-search" (click)="onSearch()">Rechercher</button>
+    <button class="btn-clear" (click)="onClear()">Effacer</button>
+  </div>
+</div>
+
+  <!-- Chargement -->
+  <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+  <!-- Aucune coopérative -->
+  <div *ngIf="!isLoading && cooperatives.length === 0" class="empty">
+    Aucune coopérative trouvée.
+  </div>
+
+  <!-- Grille des coopératives -->
+  <div class="cards-grid">
+    <mat-card *ngFor="let coop of cooperatives" class="coop-card">
+      <img
+        *ngIf="coop.imageUrl"
+        [src]="coop.imageUrl"
+        alt="{{ coop.name }}"
+        class="coop-image"
+      />
+      <div *ngIf="!coop.imageUrl" class="coop-image placeholder">🏺</div>
+
+      <mat-card-content>
+        <h3>{{ coop.name }}</h3>
+        <p class="city">📍 {{ coop.city }}</p>
+        <p class="region" *ngIf="coop.region">{{ coop.region.name }}</p>
+        <p class="members">👩 {{ coop.membersCount }} adhérentes</p>
+        <span *ngIf="coop.isValidated" class="badge">✓ Vérifiée</span>
+        <span *ngIf="!coop.isValidated" class="badge-pending">⏳ En attente</span>
+
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button color="primary" (click)="viewDetails(coop.id)">
+          Voir la coopérative
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

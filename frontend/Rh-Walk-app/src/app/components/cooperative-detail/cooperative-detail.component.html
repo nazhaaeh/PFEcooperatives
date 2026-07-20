@@ -1,0 +1,180 @@
+<div class="detail-container" *ngIf="!isLoading && cooperative">
+
+  <button mat-stroked-button color="primary" (click)="goBack()" class="back-btn">
+    ← Retour aux coopératives
+  </button>
+
+  <!-- En-tête -->
+  <div class="header">
+    <img
+      *ngIf="cooperative.imageUrl"
+      [src]="cooperative.imageUrl"
+      alt="{{ cooperative.name }}"
+      class="cover-image"
+    />
+    <div *ngIf="!cooperative.imageUrl" class="cover-image placeholder">🏺</div>
+
+    <div class="header-info">
+      <h1>{{ cooperative.name }}</h1>
+      <span *ngIf="cooperative.isValidated" class="badge">✓ Coopérative vérifiée</span>
+      <p class="location">
+        📍 {{ cooperative.city }}
+        <span *ngIf="cooperative.region"> — {{ cooperative.region.name }}</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Histoire -->
+  <mat-card class="info-card">
+    <h2>Notre histoire</h2>
+    <p>{{ cooperative.story }}</p>
+  </mat-card>
+
+  <!-- Informations -->
+  <mat-card class="info-card">
+    <h2>Informations</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="label">Année de création</span>
+        <span class="value">{{ cooperative.foundedYear }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Adhérentes</span>
+        <span class="value">👩 {{ cooperative.membersCount }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Téléphone</span>
+        <span class="value">📞 {{ cooperative.phone }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Visites</span>
+        <span class="value">
+          {{ cooperative.acceptsVisits ? '✅ Accueille les visiteurs' : '❌ Pas de visites' }}
+        </span>
+      </div>
+    </div>
+  </mat-card>
+
+  <!-- Emplacement -->
+  <mat-card class="info-card" *ngIf="cooperative.latitude && cooperative.longitude">
+    <h2>Emplacement</h2>
+    <div class="map-wrapper">
+      <div id="coop-map" style="height: 350px; width: 100%;"></div>
+    </div>
+  </mat-card>
+
+  <!-- Produits de la coopérative -->
+  <mat-card class="info-card">
+    <h2>Nos produits</h2>
+
+    <div *ngIf="products.length === 0" class="hint">
+      Cette coopérative n'a pas encore ajouté de produits.
+    </div>
+
+    <div class="products-grid">
+      <div *ngFor="let product of products" class="product-card">
+        <div class="product-image placeholder">
+          {{ product.category?.icon || '📦' }}
+        </div>
+        <div class="product-info">
+          <h4>{{ product.name }}</h4>
+          <p class="product-desc">{{ product.description }}</p>
+          <p class="product-price">
+            {{ product.indicativePrice }} DH <span class="unit">/ {{ product.unit }}</span>
+          </p>
+          <span *ngIf="product.category" class="product-cat">
+            {{ product.category.name }}
+          </span>
+          <span *ngIf="!product.isAvailable" class="unavailable">Indisponible</span>
+        </div>
+      </div>
+    </div>
+  </mat-card>
+  <!-- Avis -->
+  <mat-card class="info-card">
+    <div class="reviews-header">
+      <h2>Avis des clients</h2>
+      <div class="avg-rating" *ngIf="reviewCount > 0">
+        <span class="stars">⭐ {{ averageRating }}</span>
+        <span class="count">({{ reviewCount }} avis)</span>
+      </div>
+    </div>
+
+    <!-- Liste des avis -->
+    <div *ngIf="reviews.length === 0" class="hint">
+      Aucun avis pour le moment. Soyez le premier à donner votre avis !
+    </div>
+
+    <div class="reviews-list">
+      <div *ngFor="let review of reviews" class="review-item">
+        <div class="review-stars">
+          <span *ngFor="let s of [1,2,3,4,5]">
+            {{ s <= review.rating ? '⭐' : '☆' }}
+          </span>
+        </div>
+        <p class="review-comment">{{ review.comment }}</p>
+        <p class="review-date">{{ review.createdAt | date:'dd/MM/yyyy' }}</p>
+      </div>
+    </div>
+
+    <!-- Formulaire d'avis (connectés seulement) -->
+    <div class="review-form" *ngIf="authService.isLoggedIn()">
+      <h3>Laisser un avis</h3>
+      <div class="rating-select">
+        <label>Note :</label>
+        <span *ngFor="let s of [1,2,3,4,5]"
+              class="star-clickable"
+              (click)="newRating = s">
+          {{ s <= newRating ? '⭐' : '☆' }}
+        </span>
+      </div>
+      <textarea
+        [(ngModel)]="newComment"
+        placeholder="Partagez votre expérience..."
+        rows="3"
+        class="review-textarea">
+      </textarea>
+      <button class="btn-search" (click)="submitReview()">Publier mon avis</button>
+    </div>
+
+    <!-- Message si non connecté -->
+    <div class="review-form" *ngIf="!authService.isLoggedIn()">
+      <p class="hint">Connectez-vous pour laisser un avis.</p>
+    </div>
+  </mat-card>
+  <!-- Contact -->
+  <mat-card class="info-card">
+    <h2>Contacter cette coopérative</h2>
+
+    <div *ngIf="authService.isLoggedIn()" class="contact-form">
+      <div class="form-row">
+        <label>Type de demande :</label>
+        <select [(ngModel)]="contactType" class="contact-select">
+          <option *ngFor="let type of contactTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+
+      <textarea
+        [(ngModel)]="contactMessage"
+        placeholder="Décrivez votre demande (quantité, dates de visite, projet de partenariat...)"
+        rows="4"
+        class="review-textarea">
+      </textarea>
+
+      <button class="btn-search" (click)="sendContact()">Envoyer ma demande</button>
+    </div>
+
+    <div *ngIf="!authService.isLoggedIn()" class="hint">
+      Connectez-vous pour contacter cette coopérative.
+    </div>
+  </mat-card>
+
+</div>
+
+<!-- Chargement -->
+<div *ngIf="isLoading" class="loading">Chargement...</div>
+
+<!-- Introuvable -->
+<div *ngIf="!isLoading && !cooperative" class="loading">
+  Coopérative introuvable.
+</div>

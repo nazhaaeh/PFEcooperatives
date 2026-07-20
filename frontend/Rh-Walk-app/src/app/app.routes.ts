@@ -7,13 +7,21 @@ import { RegionsComponent } from './components/regions/regions.component';
 import { ImagesComponent } from './components/images/images.component';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
+import { CooperativesComponent } from './components/cooperatives/cooperatives.component';
+import { CooperativeDetailComponent } from './components/cooperative-detail/cooperative-detail.component';
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
+
 
 
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-
+  { path: 'cooperatives', component: CooperativesComponent },
+  { path: 'cooperatives/:id', component: CooperativeDetailComponent },
+  { 
+  path: 'admin', component: AdminDashboardComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Admin'] } 
+  },
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard], children: [
     { path: 'images', component: ImagesComponent, canActivate: [roleGuard], data: { expectedRoles: ['Writer'] } },
   ]},

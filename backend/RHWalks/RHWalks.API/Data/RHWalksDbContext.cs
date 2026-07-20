@@ -15,10 +15,19 @@ namespace RHWalks.API.Data
         public DbSet<Walk> walks { get; set; }
 
         public DbSet<Image> images { get; set; }
+        public DbSet<Cooperative> Cooperatives { get; set; }
+        public DbSet<Product> Products { get; set; }
+        public DbSet<ProductCategory> ProductCategories { get; set; }
+        public DbSet<Review> Reviews { get; set; }
+        public DbSet<ContactRequest> ContactRequests { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Product>()
+       .Property(p => p.IndicativePrice)
+       .HasPrecision(18, 2);
 
             // Seed data for Difficulties
             // Easy, Medium, Hard

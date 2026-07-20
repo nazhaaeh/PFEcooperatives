@@ -14,3 +14,7 @@ appsettings.Development.json
 
 # Divers
 *.log
+
+# Secrets - clés API et connection strings
+**/appsettings.json
+**/appsettings.Development.json

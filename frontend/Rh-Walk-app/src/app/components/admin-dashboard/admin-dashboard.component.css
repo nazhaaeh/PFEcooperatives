@@ -1,0 +1,155 @@
+.dashboard-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  color: var(--nature-dark);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--nature-green);
+  margin-bottom: 28px;
+}
+
+/* KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--nature-pastel);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kpi-card.warning {
+  background: #FDF6F2;
+  border-color: #EBD5C9;
+}
+
+.kpi-icon { font-size: 26px; }
+
+.kpi-value {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--nature-dark);
+  margin: 4px 0;
+}
+
+.kpi-card.warning .kpi-value { color: var(--nature-terracotta); }
+
+.kpi-label {
+  color: var(--nature-green);
+  font-size: 13px;
+}
+
+/* Sections */
+.section-card {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.section-card h2 {
+  color: var(--nature-dark);
+  font-size: 17px;
+  margin-top: 0;
+}
+
+.hint { color: #9e9e9e; font-style: italic; }
+
+/* Validation */
+.pending-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--nature-pastel);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pending-info { display: flex; flex-direction: column; }
+.pending-info strong { color: var(--nature-dark); }
+.pending-city { color: var(--nature-green); font-size: 13px; }
+
+.pending-actions { display: flex; gap: 8px; }
+
+.btn-outline {
+  background: none;
+  color: var(--nature-green);
+  border: 1.5px solid var(--nature-green-light);
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-validate {
+  background: var(--nature-green);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn-validate:hover { background: var(--nature-dark); }
+
+/* Graphiques en barres */
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.bar-label {
+  width: 190px;
+  color: var(--nature-dark);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  flex: 1;
+  height: 20px;
+  background: var(--nature-pastel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--nature-green);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.bar-fill.terracotta { background: var(--nature-terracotta); }
+
+.bar-value {
+  width: 30px;
+  text-align: right;
+  color: var(--nature-dark);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: #757575;
+}

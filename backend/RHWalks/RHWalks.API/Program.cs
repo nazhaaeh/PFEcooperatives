@@ -1,13 +1,14 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using RHWalks.API.Data;
 using RHWalks.API.Mappings;
 using RHWalks.API.Repositories;
-using Microsoft.IdentityModel.Tokens;
+using RHWalks.API.Services;
 using System.Text;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -68,7 +69,13 @@ builder.Services.AddScoped<IWalkRepository, SQLWalkRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
 builder.Services.AddScoped<IImageRepository, LocalImageRepository>();
 builder.Services.AddScoped<IDifficultyRepository, DifficultyRepository>();
-
+builder.Services.AddScoped<ICooperativeRepository, SQLCooperativeRepository>();
+builder.Services.AddScoped<IProductRepository, SQLProductRepository>();
+builder.Services.AddScoped<IProductCategoryRepository, SQLProductCategoryRepository>();
+builder.Services.AddScoped<IContactRequestRepository, SQLContactRequestRepository>();
+builder.Services.AddScoped<IReviewRepository, SQLReviewRepository>();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IChatService, GroqChatService>();
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));
 
